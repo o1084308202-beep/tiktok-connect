@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Whispers Uploader</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#0a0a0c; color:#e9e9ee; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { width:min(560px, 92vw); padding:40px 28px; background:#141417; border:1px solid #232329; border-radius:18px; }
+  h1 { font-size:22px; margin:0 0 6px; letter-spacing:-0.02em; }
+  p.lead { color:#9b9ba6; font-size:14px; line-height:1.6; margin:0 0 26px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 20px; border-radius:10px;
+         background:#fe2c55; color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn:hover { background:#e62048; }
+  .box { margin-top:26px; padding:16px; border-radius:12px; background:#1b1b20; border:1px solid #2a2a31; }
+  .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; word-break:break-all; color:#7ee0a7; }
+  .hint { color:#8a8a95; font-size:12.5px; line-height:1.55; margin:10px 0 0; }
+  footer { margin-top:30px; padding-top:18px; border-top:1px solid #232329; font-size:12.5px; color:#6f6f7a; }
+  footer a { color:#9b9ba6; }
+  .status { margin-top:18px; font-size:13px; color:#8a8a95; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Midnight Whispers Uploader</h1>
+  <p class="lead">
+    A private publishing tool for the Midnight Whispers short-story channel. It connects to one
+    creator account and posts that creator's own nightly horror short to TikTok.
+  </p>
+
+  <a class="btn" id="connect"
+     href="https://www.tiktok.com/v2/auth/authorize/?client_key=awkkn3lb9vij9qu7&amp;response_type=code&amp;scope=user.info.basic%2Cvideo.upload%2Cvideo.publish&amp;redirect_uri=https%3A%2F%2Fo1084308202-beep.github.io%2Ftiktok-connect%2F&amp;state=mw-connect">
+    Continue with TikTok
+  </a>
+
+  <div class="box" id="codebox" hidden>
+    <div class="hint" style="margin:0 0 8px">Authorization code (single use, expires in minutes):</div>
+    <div class="code" id="code"></div>
+    <p class="hint">This code is exchanged once by the publishing server. Nothing else is stored on this page.</p>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <footer>
+    <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
+    <br>Midnight Whispers Uploader · single-creator publishing tool
+  </footer>
+</main>
+<script>
+  const qs = new URLSearchParams(location.search);
+  const code = qs.get('code');
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('codebox').hidden = false;
+    document.getElementById('status').textContent = 'TikTok login complete. Copy the code above.';
+  } else if (qs.get('error')) {
+    document.getElementById('status').textContent =
+      'TikTok returned an error: ' + qs.get('error') + ' — ' + (qs.get('error_description') || '');
+  }
+</script>
+</body>
+</html>
