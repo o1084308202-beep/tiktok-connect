@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Midnight Whispers Uploader</title>
+<style>
+  body { margin:0; background:#0a0a0c; color:#e9e9ee; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:56px 24px 80px; line-height:1.7; font-size:15px; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  h2 { font-size:16px; margin:32px 0 8px; }
+  p, li { color:#c3c3cc; }
+  a { color:#8ab4ff; }
+  .muted { color:#7a7a86; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Last updated: 14 December 2026</p>
+
+  <p>Midnight Whispers Uploader ("the tool") is a private, single-creator publishing tool. It is
+  operated by the owner of the channel it publishes for and is not offered to the public.</p>
+
+  <h2>What the tool accesses</h2>
+  <ul>
+    <li>The creator's basic TikTok profile information (display name, avatar, open ID), to confirm which
+        account a post is going to.</li>
+    <li>Permission to upload or publish video to that one creator's own TikTok account, on that
+        creator's instruction.</li>
+  </ul>
+
+  <h2>What the tool stores</h2>
+  <ul>
+    <li>An OAuth access token and refresh token issued by TikTok for that single creator account. They are
+        kept in the operator's private automation environment (GitHub Actions encrypted secrets and the
+        operator's password vault) and are used only to call TikTok's Content Posting API.</li>
+    <li>No viewer data, no follower data, no messages and no third-party user data are collected.</li>
+  </ul>
+
+  <h2>What the tool does with the data</h2>
+  <p>Tokens are used only to post the creator's own video and to read the status of that post. Data is
+  never sold, shared or used for advertising, and is never transferred to another party.</p>
+
+  <h2>Retention and deletion</h2>
+  <p>The creator can revoke the tool's access at any time in TikTok under
+  <em>Settings → Security and permissions → Manage app permissions</em>. Revoking access invalidates the
+  stored tokens immediately. Tokens are also deleted from the automation environment when the owner asks
+  for removal.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:o1084308202@gmail.com">o1084308202@gmail.com</a></p>
+</main>
+</body>
+</html>
